@@ -1,0 +1,46 @@
+<div class="container my-5">
+  <a routerLink="/" class="btn btn-outline-secondary btn-sm rounded-pill mb-4 px-3">← Back to Products</a>
+  
+  <div class="row g-5 align-items-center" *ngIf="product">
+    <!-- Product Image Placeholder -->
+    <div class="col-md-5">
+      <div class="bg-light text-center py-5 rounded-4 shadow-sm text-muted fw-bold fs-3 border">
+        📦 [ {{ product.name }} ]
+      </div>
+    </div>
+    
+    <!-- Product Information -->
+    <div class="col-md-7">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge bg-secondary px-3 py-1 rounded-pill">{{ product.category }}</span>
+        <span class="text-warning fw-bold fs-5">★ {{ product.rating }} / 5.0</span>
+      </div>
+      
+      <h1 class="fw-bold text-dark mb-3">{{ product.name }}</h1>
+      <h3 class="text-success fw-bold mb-4">₹ {{ product.price | number }}</h3>
+      
+      <div class="mb-4">
+        <h5 class="fw-bold text-secondary">Description:</h5>
+        <p class="text-muted lh-base">{{ product.description }}</p>
+      </div>
+      
+      <div class="mb-4">
+        <h5 class="fw-bold text-secondary">Remark / Special Note:</h5>
+        <div class="alert alert-info rounded-4 p-3 mb-0 shadow-sm border-0">
+          ℹ️ {{ product.remark }}
+        </div>
+      </div>
+      
+      <button class="btn btn-dark rounded-pill px-5 py-3 fw-bold shadow-sm w-100 w-md-auto" (click)="addToCart(product)">
+        Add to Cart 🛒
+      </button>
+    </div>
+  </div>
+
+  <!-- Fallback if Product Not Found -->
+  <div *ngIf="!product" class="text-center py-5 bg-light rounded-4 shadow-sm">
+    <h4 class="text-danger mb-3">Product not found!</h4>
+    <p class="text-muted mb-4">The product you are looking for does not exist or has been removed.</p>
+    <a routerLink="/" class="btn btn-primary rounded-pill px-4">Back to Home</a>
+  </div>
+</div>
